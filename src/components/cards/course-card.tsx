@@ -60,6 +60,7 @@ function getPreview(textOrMarkdown: string, maxLength: number) {
   }
   return text;
 }
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -78,10 +79,11 @@ interface CourseCardProps {
   course: Course;
   onInquiry?: (courseId: string | number) => void;
   showDetailsButton?: boolean;
+  href?: string;
 }
 
 // Modern CourseCard with enhanced design and animations
-export function CourseCard({ course, onInquiry, showDetailsButton = true }: CourseCardProps) {
+export function CourseCard({ course, onInquiry, showDetailsButton = true, href }: CourseCardProps) {
   // Use our standardized utility function for consistent byte data handling
   const thumbnailUrl = convertByteDataToImageUrl(
     course.thumbnail || course.image, 
@@ -147,7 +149,7 @@ export function CourseCard({ course, onInquiry, showDetailsButton = true }: Cour
           {/* Title and quick stats */}
           <div className="mb-3 sm:mb-4">
             <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-tight mb-2 group-hover:text-primary transition-colors">
-              {course.title}
+              {href ? <Link href={href} onClick={(event) => event.stopPropagation()}>{course.title}</Link> : course.title}
             </h3>
             <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
               {getPreview(course.description, 100)}
@@ -178,7 +180,11 @@ export function CourseCard({ course, onInquiry, showDetailsButton = true }: Cour
           
           
           {/* Action button */}
-          {showDetailsButton && onInquiry && (
+          {showDetailsButton && href ? (
+            <Button asChild className="w-full rounded-xl sm:rounded-2xl py-2.5 sm:py-3 text-sm sm:text-base bg-gradient-to-r from-primary to-accent text-white font-semibold shadow-lg">
+              <Link href={href} onClick={(event) => event.stopPropagation()}>Description</Link>
+            </Button>
+          ) : showDetailsButton && onInquiry && (
             <Button 
               className="w-full rounded-xl sm:rounded-2xl py-2.5 sm:py-3 text-sm sm:text-base bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105" 
               onClick={() => onInquiry?.(course.id)}

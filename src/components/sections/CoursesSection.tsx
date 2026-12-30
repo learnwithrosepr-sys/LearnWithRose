@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { coursePath } from "@/lib/course-seo";
 import React, { useState } from "react";
 import { Course } from "@/types/api";
 import { CourseCard } from "@/components/cards/course-card";
@@ -16,6 +18,7 @@ import {
 
 export interface CoursesSectionProps {
   loading: boolean;
+  unavailable?: boolean;
   courses: Course[];
   onEnroll: (course?: Course | null) => void;
 }
@@ -24,6 +27,7 @@ const ITEMS_PER_PAGE = 6;
 
 export default function CoursesSection({
   loading,
+  unavailable = false,
   courses,
   onEnroll,
 }: CoursesSectionProps) {
@@ -74,6 +78,10 @@ export default function CoursesSection({
             master Palestinian-Jordanian Dialects.
           </p>
         </div>
+        <div className="mb-5 text-center">
+          <Link href="/courses" className="font-semibold text-primary underline">View all Arabic courses</Link>
+        </div>
+        {unavailable && <p className="text-center mb-6">Courses are temporarily unavailable. Please try again shortly.</p>}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch">
             <div className="h-48 bg-gray-200 rounded animate-pulse" />
@@ -84,7 +92,7 @@ export default function CoursesSection({
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch">
               {paginatedCourses.map((course) => (
-                <CourseCard key={course.id} course={course} onInquiry={handleInquiry} />
+                <CourseCard key={course.id} course={course} onInquiry={handleInquiry} href={coursePath(course)} />
               ))}
             </div>
 

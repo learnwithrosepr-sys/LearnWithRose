@@ -15,6 +15,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://learnarabicwithrose.com"),
   title: "Learn Arabic with Rose - Master Palestinian & Jordanian Accents",
   description: "Learn authentic Palestinian and Jordanian Arabic accents from a native speaker with 8+ years of teaching experience. Personalized courses and cultural immersion.",
   keywords: ["Arabic", "Palestinian", "Jordanian", "accent", "language learning", "cultural immersion"],

@@ -7,14 +7,15 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export interface NavbarProps {
-  scrollToSection: (sectionId: string) => void;
+  scrollToSection?: (sectionId: string) => void;
 }
 
 export default function Navbar({ scrollToSection }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (sectionId: string) => {
-    scrollToSection(sectionId);
+    if (scrollToSection) scrollToSection(sectionId);
+    else window.location.assign("/#" + sectionId);
     setMobileMenuOpen(false);
   };
 
@@ -33,19 +34,19 @@ export default function Navbar({ scrollToSection }: NavbarProps) {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
             <button
-              onClick={() => scrollToSection("about")}
+              onClick={() => handleNavClick("about")}
               className="text-gray-800 hover:text-primary transition-colors font-medium"
             >
               About
             </button>
-            <button
-              onClick={() => scrollToSection("courses")}
+            <Link
+              href="/courses"
               className="text-gray-800 hover:text-primary transition-colors font-medium"
             >
               Courses
-            </button>
+            </Link>
             <button
-              onClick={() => scrollToSection("resources")}
+              onClick={() => handleNavClick("resources")}
               className="text-gray-800 hover:text-primary transition-colors font-medium"
             >
               Resources
@@ -80,12 +81,13 @@ export default function Navbar({ scrollToSection }: NavbarProps) {
             >
               About
             </button>
-            <button
-              onClick={() => handleNavClick("courses")}
+            <Link
+              href="/courses"
+              onClick={() => setMobileMenuOpen(false)}
               className="block w-full text-left px-4 py-3 text-gray-800 hover:text-primary hover:bg-gray-50 rounded-lg transition-all duration-200 font-medium"
             >
               Courses
-            </button>
+            </Link>
             <button
               onClick={() => handleNavClick("resources")}
               className="block w-full text-left px-4 py-3 text-gray-800 hover:text-primary hover:bg-gray-50 rounded-lg transition-all duration-200 font-medium"
